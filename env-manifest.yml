@@ -1,0 +1,59 @@
+infrastructure:
+  - key: PG_CONNECTION_STRING
+    label: Postgres Connection String
+    required: true
+    secret: true
+  - key: ORG_ID
+    label: Org Id
+    required: true
+    secret: false
+  - key: AGENT_ID
+    label: Agent Id
+    required: true
+    secret: false
+  - key: POSTGRES_URL
+    label: Postgres connection string
+    required: true
+    secret: true
+  - key: POSTGRES_SCHEMA
+    label: Postgres schema name
+    required: true
+    secret: false
+  - key: CACHE_TTL_SECONDS
+    label: Cache TTL for analysis results
+    required: false
+    secret: false
+  - key: CONFIDENCE_THRESHOLD
+    label: Minimum confidence required to draft a fix PR
+    required: false
+    secret: false
+connector:
+  - key: GITHUB_TOKEN
+    label: GitHub access token
+    required: true
+    secret: true
+  - key: LINEAR_API_KEY
+    label: Linear API key
+    required: false
+    secret: true
+  - key: SENTRY_AUTH_TOKEN
+    label: Sentry auth token
+    required: true
+    secret: true
+  - key: OPENAI_API_KEY
+    label: LLM provider API key
+    required: true
+    secret: true
+channel:
+  - key: CLI_CHANNEL_ENABLED
+    label: CLI/terminal channel
+    required: true
+    secret: false
+  - key: WEB_CHANNEL_ENABLED
+    label: Web app channel
+    required: true
+    secret: false
+  - key: GITHUB_CHANNEL_ENABLED
+    label: GitHub PRs/issues channel
+    required: true
+    secret: false

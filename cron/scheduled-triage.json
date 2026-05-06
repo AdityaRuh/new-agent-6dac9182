@@ -1,0 +1,16 @@
+{
+  "name": "scheduled-triage",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "0 */4 * * *",
+    "tz": "UTC"
+  },
+  "sessionTarget": "triage-ingest",
+  "wakeMode": "on-demand",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Run a periodic sweep for unresolved incidents, stale issues, and CI failures, then surface only high-confidence items for human review.",
+    "timeoutSeconds": 900
+  }
+}

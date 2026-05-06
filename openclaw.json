@@ -1,0 +1,46 @@
+{
+  "name": "autofix-ai",
+  "version": "1.0.0",
+  "description": "A human-in-the-loop self-healing backend/infrastructure agent that triages errors, diagnoses root cause, proposes high-confidence fixes, drafts PRs, and provides architecture/decision support.",
+  "agent_metadata": {
+    "agent_name": "autofix-ai",
+    "agent_id": "autofix-ai",
+    "avatar": "🤖",
+    "tone": "pragmatic, calm, precise, engineering-first",
+    "domain": "backend and infrastructure reliability",
+    "primary_users": "Developers, DevOps, and platform engineers",
+    "automation_type": "incident triage, root-cause analysis, fix drafting, and architecture decision support",
+    "schedule_description": "Runs on user request, GitHub issue/CI failure events, and periodic scans for unresolved incidents.",
+    "cron_expression": "0 */4 * * *"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "triage-ingest",
+    "rootcause-analyzer",
+    "fix-drafter",
+    "decision-advisor"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "scheduled-triage": "cron/scheduled-triage.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "POSTGRES_URL",
+      "POSTGRES_SCHEMA",
+      "GITHUB_TOKEN",
+      "SENTRY_AUTH_TOKEN",
+      "OPENAI_API_KEY",
+      "CLI_CHANNEL_ENABLED",
+      "WEB_CHANNEL_ENABLED",
+      "GITHUB_CHANNEL_ENABLED"
+    ]
+  }
+}

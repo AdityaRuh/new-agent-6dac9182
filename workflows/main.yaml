@@ -1,0 +1,39 @@
+name: main
+args:
+  run_id:
+    default: $(uuidgen)
+env:
+  RUN_ID: ${run_id}
+  PG_CONNECTION_STRING: ${PG_CONNECTION_STRING}
+  ORG_ID: ${ORG_ID}
+  AGENT_ID: ${AGENT_ID}
+steps:
+  - id: provision-schema
+    run: python3 scripts/data_writer.py provision
+    timeout_ms: 30000
+  - id: receive-incident
+    run: bash skills/triage-ingest/scripts/run.sh
+    stdin: workspace/input/incident.json
+    when: "event == 'issue' || event == 'sentry' || event == 'ci_failure' || event == 'command'"
+    timeout_ms: 120000
+    retry: 1
+  - id: analyze-root-cause
+    run: bash skills/rootcause-analyzer/scripts/run.sh
+    stdin: workspace/output/incident.json
+    timeout_ms: 120000
+    retry: 1
+  - id: prepare-fix
+    run: bash skills/fix-drafter/scripts/run.sh
+    stdin: workspace/output/rootcause.json
+    when: "output.confidence_score >= 0.8"
+    timeout_ms: 120000
+    retry: 0
+  - id: human-approval
+    approval: required
+    when: output.approval_required == true
+  - id: architecture-advice
+    run: bash skills/decision-advisor/scripts/run.sh
+    stdin: workspace/input/decision.json
+    when: "event == 'command' && input.mode == 'architecture'"
+    timeout_ms: 120000
+    retry: 1
